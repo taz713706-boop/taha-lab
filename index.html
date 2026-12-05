@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -28,11 +29,18 @@
 
       <section class="section-head"><div><small>CONTROL CENTER</small><h2>وضعیت کارگاه</h2></div><span class="live">● نمایشی</span></section>
       <section class="grid">
-        <article class="tile"><span class="tile-icon">🎙️</span><b>دستیار صوتی</b><strong class="amber">در انتظار اتصال</strong><small>میکروفون هنوز راه‌اندازی نشده</small></article>
+        <article class="tile"><span class="tile-icon">🎙️</span><b>دستیار صوتی</b><strong class="amber" id="voice-status">آماده راه‌اندازی</strong><small>برای صحبت، دکمه زیر را بزن</small></article>
         <article class="tile"><span class="tile-icon">🦾</span><b>بازوی رباتیک</b><strong class="amber">متصل نیست</strong><small>هیچ فرمانی به سخت‌افزار ارسال نمی‌شود</small></article>
         <article class="tile"><span class="tile-icon">💡</span><b>روشنایی</b><strong class="amber">متصل نیست</strong><small>کنترل چراغ‌ها در نسخه بعدی</small></article>
         <article class="tile"><span class="tile-icon">🔌</span><b>الکترونیک</b><strong class="blue">پنل آماده</strong><small>ثبت یادداشت و پروژه فعال است</small></article>
       </section>
+
+      <section class="section-head"><div><small>NOVA VOICE</small><h2>ارتباط صوتی</h2></div></section>
+      <section class="actions">
+        <button id="voice-button">🎙️ صحبت با نوا</button>
+        <button id="stop-voice">⏹ توقف صدا</button>
+      </section>
+      <p id="voice-result" aria-live="polite">نوا آماده‌ی شنیدن فرمان توست.</p>
 
       <section class="section-head"><div><small>QUICK ACTIONS</small><h2>فرمان‌های سریع</h2></div></section>
       <section class="actions">
@@ -44,7 +52,7 @@
 
       <section class="panel note-panel">
         <label for="note">دفترچه کارگاه</label>
-        <textarea id="note" placeholder="ایده‌ها، قطعات موردنیاز یا کارهای بعدی را اینجا بنویس..."></textarea>
+        <textarea id="note" placeholder="ایده‌ها، قطعات موردنیاز یا کارهای بعدی را اینجا بنوی..."></textarea>
         <div class="note-bottom"><span id="save-state">یادداشت فقط روی همین دستگاه ذخیره می‌شود.</span><button id="save-note">ذخیره یادداشت</button></div>
       </section>
       <p class="disclaimer">نسخه‌ی اولیه: وضعیت تجهیزات نمایشی است. این داشبورد هنوز به بازوی رباتیک، چراغ‌ها یا ابزارهای واقعی وصل نیست.</p>
