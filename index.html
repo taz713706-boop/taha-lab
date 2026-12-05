@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="داشبورد مستقل کارگاه TAHA LAB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>TAHA LAB | NOVA</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="logo">N</div><div><b>TAHA LAB</b><small>WORKSHOP INTELLIGENCE</small></div></div>
+      <div class="status"><i></i> هسته داشبورد فعال</div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="eyebrow">NOVA SYSTEM / 01</div>
+        <h1>سلام طاها<span>،</span></h1>
+        <p>کارگاه آماده‌ی شروع یک پروژه‌ی تازه است.</p>
+        <div class="orb-wrap"><div class="orb"><span>NOVA</span></div></div>
+        <div class="hero-foot"><span>LOCAL DASHBOARD</span><span id="clock">--:--:--</span></div>
+      </section>
+
+      <section class="section-head"><div><small>CONTROL CENTER</small><h2>وضعیت کارگاه</h2></div><span class="live">● نمایشی</span></section>
+      <section class="grid">
+        <article class="tile"><span class="tile-icon">🎙️</span><b>دستیار صوتی</b><strong class="amber">در انتظار اتصال</strong><small>میکروفون هنوز راه‌اندازی نشده</small></article>
+        <article class="tile"><span class="tile-icon">🦾</span><b>بازوی رباتیک</b><strong class="amber">متصل نیست</strong><small>هیچ فرمانی به سخت‌افزار ارسال نمی‌شود</small></article>
+        <article class="tile"><span class="tile-icon">💡</span><b>روشنایی</b><strong class="amber">متصل نیست</strong><small>کنترل چراغ‌ها در نسخه بعدی</small></article>
+        <article class="tile"><span class="tile-icon">🔌</span><b>الکترونیک</b><strong class="blue">پنل آماده</strong><small>ثبت یادداشت و پروژه فعال است</small></article>
+      </section>
+
+      <section class="section-head"><div><small>QUICK ACTIONS</small><h2>فرمان‌های سریع</h2></div></section>
+      <section class="actions">
+        <button data-action="شروع پروژه جدید">＋ پروژه جدید</button>
+        <button data-action="ثبت یادداشت کارگاه">▤ یادداشت جدید</button>
+        <button data-action="بررسی وضعیت تجهیزات">⌁ بررسی تجهیزات</button>
+        <button data-action="راهنمای کار با داشبورد">؟ راهنما</button>
+      </section>
+
+      <section class="panel note-panel">
+        <label for="note">دفترچه کارگاه</label>
+        <textarea id="note" placeholder="ایده‌ها، قطعات موردنیاز یا کارهای بعدی را اینجا بنویس..."></textarea>
+        <div class="note-bottom"><span id="save-state">یادداشت فقط روی همین دستگاه ذخیره می‌شود.</span><button id="save-note">ذخیره یادداشت</button></div>
+      </section>
+      <p class="disclaimer">نسخه‌ی اولیه: وضعیت تجهیزات نمایشی است. این داشبورد هنوز به بازوی رباتیک، چراغ‌ها یا ابزارهای واقعی وصل نیست.</p>
+    </main>
+    <footer>TAHA LAB <span>•</span> BUILT WITH NOVA</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
