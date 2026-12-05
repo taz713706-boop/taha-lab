@@ -71,7 +71,7 @@ function handleCommand(text) {
     speak('سلام طاها! نوا آماده به کار است.');
   } else if (command.includes('ساعت')) {
     const time = new Date().toLocaleTimeString('fa-IR');
-    speak('ساعت الان ' + time است.');
+    speak('ساعت الان ' + time + ' است.');
   } else if (command.includes('راهنما')) {
     speak('برای شروع، سلام بگو یا درباره ساعت سؤال کن.');
   } else if (command.includes('نوا')) {
