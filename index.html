@@ -29,7 +29,7 @@ footer{text-align:center;color:#607c91;font-size:10px;padding:25px 10px}
 <body>
 <header><div class="brand"><div class="logo">TL</div><div><b>TAHA LAB <span style="color:var(--cyan)">V2</span></b><small>MISSION CONTROL SYSTEM</small></div></div><div class="status">● SYSTEM ONLINE · DEMO</div></header>
 <nav>
-<button class="active" data-page="home">مرکز فرماندهی</button><button data-page="devices">کنترل تجهیزات</button><button data-page="telemetry">تله‌متری</button><button data-page="nova">نوا AI</button><button data-page="projects">پروژه‌ها</button><button data-page="settings">تنظیمات</button>
+<button class="active" data-page="home">مرکز فرماندهی</button><button data-page="devices">کنترل تجهیزات</button><button data-page="telemetry">تله‌متری</button><button data-page="nova">NOVA CORE</button><button data-page="projects">پروژه‌ها</button><button data-page="settings">تنظیمات</button>
 </nav>
 <main>
 <section class="page active" id="home">
@@ -51,7 +51,43 @@ footer{text-align:center;color:#607c91;font-size:10px;padding:25px 10px}
 </section>
 <section class="page" id="devices"><div class="hero"><div><div class="eyebrow">HARDWARE CONTROL</div><h1>کنترل تجهیزات</h1><div class="sub">کلیدها فعلاً نمایشی‌اند و به سخت‌افزار وصل نیستند.</div></div></div><div class="devices" id="allDevices"></div></section>
 <section class="page" id="telemetry"><div class="eyebrow">LIVE DATA CENTER</div><h1>تله‌متری</h1><div class="grid"><div class="panel metric"><label>دما</label><strong>۲۴.۶ °C</strong><small>نمونه</small></div><div class="panel metric"><label>رطوبت</label><strong>۴۸٪</strong><small>نمونه</small></div><div class="panel metric"><label>ولتاژ</label><strong>۵.۰ V</strong><small>نمونه</small></div><div class="panel metric"><label>اتصال ESP32</label><strong style="color:var(--yellow)">OFFLINE</strong><small>هنوز پیکربندی نشده</small></div></div><div class="panel" style="margin-top:12px"><p class="note">برای نمایش داده واقعی باید ابتدا برنامه‌ی مخصوص ESP32 نصب و ارتباط شبکه‌ای آن راه‌اندازی شود. اعداد این صفحه صرفاً نمونه هستند.</p></div></section>
-<section class="page" id="nova"><div class="eyebrow">LOCAL COMMAND CONSOLE</div><h1>کنسول نوا</h1><div class="panel"><p class="sub">فرمانت رو بنویس. این نسخه فرمان‌ها رو در رابط کاربری شبیه‌سازی می‌کنه.</p><textarea id="command" placeholder="مثلاً: چراغ میز را روشن کن"></textarea><div class="actions"><button class="btn primary" id="sendCmd">ارسال فرمان</button><button class="btn" id="voiceBtn">🎙 فرمان صوتی</button></div><div class="chatout" id="reply">نوا آماده دریافت فرمان است.</div><p class="note">فرمان صوتی به پشتیبانی مرورگر از تشخیص گفتار وابسته است. این کنسول هنوز به ChatGPT یا ESP32 متصل نیست.</p></div></section>
+<section class="page" id="nova">
+<div class="eyebrow">NOVA CORE · INTELLIGENCE HUB</div>
+<h1>مرکز هوش نوا</h1>
+<div class="sub" style="margin-bottom:14px">رابط دستیار TAHA LAB · گفت‌وگوی محلی و ابزارهای مهندسی</div>
+<div class="two">
+  <div class="panel">
+    <div class="device-top"><b>💠 گفت‌وگو با نوا</b><span class="status">LOCAL MODE</span></div>
+    <div id="novaHistory" style="height:260px;overflow:auto;background:#071522;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:12px;line-height:1.9">
+      <div style="color:var(--cyan)">نوا: سلام فرمانده! من در حالت محلی آماده‌ام. برای پاسخ‌های عمومی و هوشمند می‌تونی از Gemini رسمی هم استفاده کنی.</div>
+    </div>
+    <textarea id="novaInput" placeholder="پیامت رو برای نوا بنویس..." style="min-height:75px"></textarea>
+    <div class="actions">
+      <button class="btn primary" id="novaSend">ارسال</button>
+      <button class="btn" id="novaClear">پاک‌کردن گفت‌وگو</button>
+      <button class="btn" id="novaGemini">بازکردن Gemini ↗</button>
+    </div>
+    <p class="note">حالت محلی پاسخ‌های هوش مصنوعی ابری تولید نمی‌کند. دکمه Gemini سرویس رسمی را جداگانه باز می‌کند؛ در صورت نیاز باید وارد حساب مجاز خودت شوی.</p>
+  </div>
+  <div class="panel">
+    <b>🧠 ابزارهای مهندسی نوا</b>
+    <p class="note">میان‌برهای کاربردی برای کارهای TAHA LAB</p>
+    <div class="actions" style="display:grid">
+      <button class="btn" data-prompt="برای شروع یک پروژه با ESP32 یک چک‌لیست مرحله‌ای و ایمن تهیه کن.">چک‌لیست پروژه ESP32</button>
+      <button class="btn" data-prompt="برای عیب‌یابی یک مدار الکترونیکی، چه اطلاعاتی باید جمع‌آوری کنم؟">راهنمای عیب‌یابی مدار</button>
+      <button class="btn" data-prompt="یک برنامه هفتگی برای پیشبرد پروژه‌های TAHA LAB پیشنهاد بده.">برنامه‌ریزی کارگاه</button>
+      <button class="btn" data-prompt="مفهوم ورودی و خروجی دیجیتال در آردوینو را ساده توضیح بده.">آموزش آردوینو</button>
+    </div>
+    <div class="section-title"><h2>وضعیت اتصال</h2><span>CONNECTION STATUS</span></div>
+    <div class="log">
+      <div class="logrow"><span>رابط NOVA CORE</span><small style="color:var(--green)">فعال</small></div>
+      <div class="logrow"><span>Gemini</span><small style="color:var(--yellow)">میان‌بر رسمی</small></div>
+      <div class="logrow"><span>اتصال API مستقیم</span><small style="color:var(--muted)">پیکربندی نشده</small></div>
+      <div class="logrow"><span>ESP32</span><small style="color:var(--yellow)">آماده اتصال آینده</small></div>
+    </div>
+  </div>
+</div>
+</section>
 <section class="page" id="projects"><div class="eyebrow">MISSION PROJECTS</div><h1>مدیریت پروژه‌ها</h1><div class="panel"><div class="project"><div><b>هوشمندسازی TAHA LAB</b><div class="note">راه‌اندازی کنترلر و سنسورها</div></div><input type="range" min="0" max="100" value="20"></div><div class="project"><div><b>داشبورد ESP32</b><div class="note">طراحی رابط و اتصال سخت‌افزار</div></div><input type="range" min="0" max="100" value="65"></div><div class="project"><div><b>رباتیک و بازوی مکانیکی</b><div class="note">برنامه‌ریزی و نمونه‌سازی</div></div><input type="range" min="0" max="100" value="5"></div></div></section>
 <section class="page" id="settings"><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>تنظیمات اتصال</h1><div class="panel"><label class="sub">آدرس ESP32 در شبکه محلی</label><input id="espUrl" placeholder="مثلاً http://192.168.1.50"><div class="actions"><button class="btn primary" id="testConn">بررسی اتصال</button><button class="btn" id="saveUrl">ذخیره آدرس</button></div><p id="connResult" class="chatout">اتصال سخت‌افزاری هنوز فعال نشده است.</p><p class="note">این نسخه برای اتصال واقعی به firmware سازگار نیاز دارد. صرف وارد کردن IP به‌تنهایی کافی نیست.</p></div></section>
 <footer>TAHA LAB V2 · MISSION CONTROL · BUILT FOR DISCOVERY</footer>
@@ -69,5 +105,14 @@ document.getElementById('saveUrl').onclick=()=>{localStorage.setItem('tahaEspUrl
 document.getElementById('espUrl').value=localStorage.getItem('tahaEspUrl')||'';
 document.getElementById('testConn').onclick=async()=>{let u=document.getElementById('espUrl').value.trim(),r=document.getElementById('connResult');if(!u){r.textContent='ابتدا آدرس ESP32 را وارد کن.';return}r.textContent='در حال بررسی...';try{let x=await fetch(u.replace(/\/$/,'')+'/api/status',{mode:'cors'});r.textContent=x.ok?'پاسخ دریافت شد؛ بررسی ساختار firmware لازم است.':'دستگاه پاسخ خطا داد: '+x.status}catch(e){r.textContent='ارتباط برقرار نشد. مطمئن شو ESP32 روشن و در همان شبکه Wi-Fi است.'}};
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('fa-IR')}setInterval(tick,1000);tick();renderDevices();
+
+const novaHistory=document.getElementById('novaHistory');
+function novaAdd(who,msg,color){const line=document.createElement('div');line.style.margin='7px 0';const name=document.createElement('b');name.style.color=color;name.textContent=who+': ';const body=document.createElement('span');body.textContent=msg;line.append(name,body);novaHistory.appendChild(line);novaHistory.scrollTop=novaHistory.scrollHeight}
+document.getElementById('novaSend').onclick=()=>{const input=document.getElementById('novaInput');const msg=input.value.trim();if(!msg)return;novaAdd('تو',msg,'#e8f4ff');novaAdd('نوا','پیامت در این نسخه داخل مرورگر ثبت شد. برای پاسخ هوشمند، از دکمه Gemini استفاده کن یا بعداً یک اتصال مجاز و امن به سرویس هوش مصنوعی پیکربندی می‌کنیم.','#45d7ef');input.value=''};
+document.getElementById('novaInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('novaSend').click()}});
+document.getElementById('novaClear').onclick=()=>{novaHistory.innerHTML='';novaAdd('نوا','گفت‌وگو پاک شد. آماده‌ام!','#45d7ef')};
+document.getElementById('novaGemini').onclick=()=>window.open('https://gemini.google.com/','_blank','noopener');
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{document.getElementById('novaInput').value=b.dataset.prompt;document.getElementById('novaInput').focus()});
+
 </script>
 </body></html>
