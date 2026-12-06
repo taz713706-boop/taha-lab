@@ -1,1 +1,73 @@
-
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>TAHA LAB V2 | Mission Control</title>
+<style>
+:root{--bg:#06101d;--panel:#0c1b2c;--panel2:#10243a;--line:#1d3b55;--cyan:#45d7ef;--blue:#398bff;--green:#42dfa0;--yellow:#ffc857;--red:#ff647c;--muted:#91a9bd;--text:#e8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#123b5b 0,transparent 45%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#071321ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:bold;box-shadow:0 0 18px #45d7ef30}.brand b{letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.status{font-size:11px;color:var(--green);border:1px solid #286d5b;border-radius:20px;padding:7px 10px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 16px;border-bottom:1px solid #122b40}nav button,.btn{border:1px solid var(--line);background:#0b1c2d;color:var(--muted);padding:9px 13px;border-radius:9px;white-space:nowrap;cursor:pointer}nav button.active,nav button:hover,.btn.primary{color:var(--cyan);border-color:#26758c;background:#102b40}
+main{max-width:1200px;margin:auto;padding:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:5px 0 18px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan)}h1{font-size:clamp(22px,4vw,32px);margin:7px 0}.sub{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel{background:linear-gradient(145deg,#10243a,#091827);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 12px 30px #0002}.metric label{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:26px;margin:10px 0 4px}.metric small{font-size:10px;color:var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 11px}.section-title h2{font-size:15px;margin:0}.section-title span{font-size:10px;color:var(--muted)}
+.devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.device{min-height:145px}.device-top{display:flex;justify-content:space-between;align-items:center}.device-icon{font-size:22px}.device h3{font-size:13px;margin:13px 0 5px}.device p{font-size:10px;color:var(--muted);margin:0 0 13px}.toggle{border:0;border-radius:20px;padding:7px 13px;background:#263b4e;color:#b8c8d6;cursor:pointer;font-size:11px}.toggle.on{background:#124b43;color:#68f0bd}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.chart{height:170px;display:flex;align-items:end;gap:9px;padding:18px 4px 4px;border-bottom:1px solid var(--line)}.bar{flex:1;min-width:8px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#2679db,#45d7ef);position:relative;opacity:.85}.bar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
+.log{display:grid;gap:9px}.logrow{display:flex;justify-content:space-between;gap:10px;font-size:11px;border-bottom:1px solid #173047;padding-bottom:8px}.logrow small{color:var(--muted)}
+textarea,input{width:100%;background:#071522;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;outline:none}textarea{min-height:80px;resize:vertical}.chatout{min-height:48px;color:var(--cyan);font-size:12px;line-height:1.8;margin:10px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{font-size:11px}.btn:active{transform:scale(.98)}
+.page{display:none}.page.active{display:block}.note{font-size:10px;color:var(--muted);line-height:1.8}.project{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0}.project input{max-width:130px}
+footer{text-align:center;color:#607c91;font-size:10px;padding:25px 10px}
+@media(max-width:850px){.grid,.devices{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:460px){header{padding:10px}.brand small{font-size:9px}.status{font-size:9px}main{padding:13px}.grid{gap:8px}.panel{padding:12px}.metric strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">TL</div><div><b>TAHA LAB <span style="color:var(--cyan)">V2</span></b><small>MISSION CONTROL SYSTEM</small></div></div><div class="status">● SYSTEM ONLINE · DEMO</div></header>
+<nav>
+<button class="active" data-page="home">مرکز فرماندهی</button><button data-page="devices">کنترل تجهیزات</button><button data-page="telemetry">تله‌متری</button><button data-page="nova">نوا AI</button><button data-page="projects">پروژه‌ها</button><button data-page="settings">تنظیمات</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div><div class="eyebrow">NASA × SPACEX × JARVIS</div><h1>مرکز فرماندهی کارگاه</h1><div class="sub">خوش اومدی فرمانده؛ وضعیت آزمایشگاه رو از اینجا مدیریت کن.</div></div><div class="sub" id="clock">--:--:--</div></div>
+<div class="grid">
+<div class="panel metric"><label>وضعیت سیستم</label><strong style="color:var(--green)">ONLINE</strong><small>رابط کاربری فعال</small></div>
+<div class="panel metric"><label>دستگاه‌های روشن</label><strong id="onCount">۰ / ۴</strong><small>کنترل آزمایشی</small></div>
+<div class="panel metric"><label>دمای محیط</label><strong>۲۴.۶°</strong><small>داده نمونه · سنسور متصل نیست</small></div>
+<div class="panel metric"><label>ولتاژ ورودی</label><strong>۵.۰ V</strong><small>مقدار نمایشی</small></div>
+</div>
+<div class="section-title"><h2>وضعیت تجهیزات</h2><span>DEVICE STATUS</span></div>
+<div class="devices" id="homeDevices"></div>
+<div class="two">
+<div><div class="section-title"><h2>نمودار فعالیت</h2><span>SIMULATED TELEMETRY</span></div><div class="panel"><div class="chart">
+<div class="bar" style="height:40%"><span>۰۸</span></div><div class="bar" style="height:62%"><span>۱۰</span></div><div class="bar" style="height:48%"><span>۱۲</span></div><div class="bar" style="height:82%"><span>۱۴</span></div><div class="bar" style="height:58%"><span>۱۶</span></div><div class="bar" style="height:72%"><span>۱۸</span></div><div class="bar" style="height:45%"><span>۲۰</span></div>
+</div><p class="note">این نمودار نمونه‌ی نمایشی است و هنوز از ESP32 داده دریافت نمی‌کند.</p></div></div>
+<div><div class="section-title"><h2>گزارش رویدادها</h2><span>EVENT LOG</span></div><div class="panel log" id="logs"><div class="logrow"><span>سیستم رابط کاربری راه‌اندازی شد</span><small>اکنون</small></div></div></div>
+</div>
+</section>
+<section class="page" id="devices"><div class="hero"><div><div class="eyebrow">HARDWARE CONTROL</div><h1>کنترل تجهیزات</h1><div class="sub">کلیدها فعلاً نمایشی‌اند و به سخت‌افزار وصل نیستند.</div></div></div><div class="devices" id="allDevices"></div></section>
+<section class="page" id="telemetry"><div class="eyebrow">LIVE DATA CENTER</div><h1>تله‌متری</h1><div class="grid"><div class="panel metric"><label>دما</label><strong>۲۴.۶ °C</strong><small>نمونه</small></div><div class="panel metric"><label>رطوبت</label><strong>۴۸٪</strong><small>نمونه</small></div><div class="panel metric"><label>ولتاژ</label><strong>۵.۰ V</strong><small>نمونه</small></div><div class="panel metric"><label>اتصال ESP32</label><strong style="color:var(--yellow)">OFFLINE</strong><small>هنوز پیکربندی نشده</small></div></div><div class="panel" style="margin-top:12px"><p class="note">برای نمایش داده واقعی باید ابتدا برنامه‌ی مخصوص ESP32 نصب و ارتباط شبکه‌ای آن راه‌اندازی شود. اعداد این صفحه صرفاً نمونه هستند.</p></div></section>
+<section class="page" id="nova"><div class="eyebrow">LOCAL COMMAND CONSOLE</div><h1>کنسول نوا</h1><div class="panel"><p class="sub">فرمانت رو بنویس. این نسخه فرمان‌ها رو در رابط کاربری شبیه‌سازی می‌کنه.</p><textarea id="command" placeholder="مثلاً: چراغ میز را روشن کن"></textarea><div class="actions"><button class="btn primary" id="sendCmd">ارسال فرمان</button><button class="btn" id="voiceBtn">🎙 فرمان صوتی</button></div><div class="chatout" id="reply">نوا آماده دریافت فرمان است.</div><p class="note">فرمان صوتی به پشتیبانی مرورگر از تشخیص گفتار وابسته است. این کنسول هنوز به ChatGPT یا ESP32 متصل نیست.</p></div></section>
+<section class="page" id="projects"><div class="eyebrow">MISSION PROJECTS</div><h1>مدیریت پروژه‌ها</h1><div class="panel"><div class="project"><div><b>هوشمندسازی TAHA LAB</b><div class="note">راه‌اندازی کنترلر و سنسورها</div></div><input type="range" min="0" max="100" value="20"></div><div class="project"><div><b>داشبورد ESP32</b><div class="note">طراحی رابط و اتصال سخت‌افزار</div></div><input type="range" min="0" max="100" value="65"></div><div class="project"><div><b>رباتیک و بازوی مکانیکی</b><div class="note">برنامه‌ریزی و نمونه‌سازی</div></div><input type="range" min="0" max="100" value="5"></div></div></section>
+<section class="page" id="settings"><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>تنظیمات اتصال</h1><div class="panel"><label class="sub">آدرس ESP32 در شبکه محلی</label><input id="espUrl" placeholder="مثلاً http://192.168.1.50"><div class="actions"><button class="btn primary" id="testConn">بررسی اتصال</button><button class="btn" id="saveUrl">ذخیره آدرس</button></div><p id="connResult" class="chatout">اتصال سخت‌افزاری هنوز فعال نشده است.</p><p class="note">این نسخه برای اتصال واقعی به firmware سازگار نیاز دارد. صرف وارد کردن IP به‌تنهایی کافی نیست.</p></div></section>
+<footer>TAHA LAB V2 · MISSION CONTROL · BUILT FOR DISCOVERY</footer>
+</main>
+<script>
+const devices=[{id:'light',icon:'💡',name:'چراغ میز کار',desc:'روشنایی میز اصلی'},{id:'fan',icon:'🌀',name:'فن تهویه',desc:'تهویه هوای کارگاه'},{id:'strip',icon:'🌈',name:'نورپردازی محیط',desc:'نور LED محیطی'},{id:'aux',icon:'🔌',name:'خروجی کمکی',desc:'کانال کمکی آزمایشی'}];
+const states={light:false,fan:false,strip:false,aux:false};
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function renderDevices(){let html=devices.map(d=>`<div class="panel device"><div class="device-top"><span class="device-icon">${d.icon}</span><span class="sub" id="state-${d.id}">${states[d.id]?'روشن':'خاموش'}</span></div><h3>${d.name}</h3><p>${d.desc}</p><button class="toggle ${states[d.id]?'on':''}" data-toggle="${d.id}">${states[d.id]?'خاموش کردن':'روشن کردن'}</button></div>`).join('');document.getElementById('homeDevices').innerHTML=html;document.getElementById('allDevices').innerHTML=html;document.getElementById('onCount').textContent=fa(Object.values(states).filter(Boolean).length)+' / ۴';document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let id=b.dataset.toggle;states[id]=!states[id];renderDevices();log(devices.find(x=>x.id===id).name+' '+(states[id]?'روشن شد':'خاموش شد')+' · حالت نمایشی')})}
+function log(t){let box=document.getElementById('logs');let row=document.createElement('div');row.className='logrow';let a=document.createElement('span');a.textContent=t;let b=document.createElement('small');b.textContent='اکنون';row.append(a,b);box.prepend(row);while(box.children.length>6)box.lastChild.remove()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))});
+document.getElementById('sendCmd').onclick=()=>{let q=document.getElementById('command').value.trim(),r=document.getElementById('reply');if(!q){r.textContent='اول یک فرمان بنویس.';return}let d=devices.find(x=>q.includes(x.name)||q.includes(x.id));if(d&&/روشن/.test(q)){states[d.id]=true;renderDevices();r.textContent='فرمان روشن‌کردن '+d.name+' در حالت نمایشی اجرا شد.'}else if(d&&/خاموش/.test(q)){states[d.id]=false;renderDevices();r.textContent='فرمان خاموش‌کردن '+d.name+' در حالت نمایشی اجرا شد.'}else{r.textContent='فرمان دریافت شد؛ برای اجرای واقعی باید اتصال ESP32 و فرمان‌های آن پیاده‌سازی شوند.'}log('فرمان نوا: '+q)};
+document.getElementById('voiceBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('reply').textContent='تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود.';return}let s=new SR();s.lang='fa-IR';s.onresult=e=>{document.getElementById('command').value=e.results[0][0].transcript};s.start()};
+document.getElementById('saveUrl').onclick=()=>{localStorage.setItem('tahaEspUrl',document.getElementById('espUrl').value.trim());document.getElementById('connResult').textContent='آدرس در همین مرورگر ذخیره شد.'};
+document.getElementById('espUrl').value=localStorage.getItem('tahaEspUrl')||'';
+document.getElementById('testConn').onclick=async()=>{let u=document.getElementById('espUrl').value.trim(),r=document.getElementById('connResult');if(!u){r.textContent='ابتدا آدرس ESP32 را وارد کن.';return}r.textContent='در حال بررسی...';try{let x=await fetch(u.replace(/\/$/,'')+'/api/status',{mode:'cors'});r.textContent=x.ok?'پاسخ دریافت شد؛ بررسی ساختار firmware لازم است.':'دستگاه پاسخ خطا داد: '+x.status}catch(e){r.textContent='ارتباط برقرار نشد. مطمئن شو ESP32 روشن و در همان شبکه Wi-Fi است.'}};
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('fa-IR')}setInterval(tick,1000);tick();renderDevices();
+</script>
+</body></html>
