@@ -1,157 +1,156 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
-<title>TAHA LAB V2 | Mission Control</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030b18">
+<title>TAHA LAB V3 — NOVA CORE</title>
 <style>
-:root{--bg:#06101d;--panel:#0c1b2c;--panel2:#10243a;--line:#1d3b55;--cyan:#45d7ef;--blue:#398bff;--green:#42dfa0;--yellow:#ffc857;--red:#ff647c;--muted:#91a9bd;--text:#e8f4ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#123b5b 0,transparent 45%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#071321ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border:1px solid var(--cyan);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:bold;box-shadow:0 0 18px #45d7ef30}.brand b{letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.status{font-size:11px;color:var(--green);border:1px solid #286d5b;border-radius:20px;padding:7px 10px}
-nav{display:flex;gap:7px;overflow:auto;padding:12px 16px;border-bottom:1px solid #122b40}nav button,.btn{border:1px solid var(--line);background:#0b1c2d;color:var(--muted);padding:9px 13px;border-radius:9px;white-space:nowrap;cursor:pointer}nav button.active,nav button:hover,.btn.primary{color:var(--cyan);border-color:#26758c;background:#102b40}
-main{max-width:1200px;margin:auto;padding:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:5px 0 18px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan)}h1{font-size:clamp(22px,4vw,32px);margin:7px 0}.sub{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel{background:linear-gradient(145deg,#10243a,#091827);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 12px 30px #0002}.metric label{font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:26px;margin:10px 0 4px}.metric small{font-size:10px;color:var(--green)}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 11px}.section-title h2{font-size:15px;margin:0}.section-title span{font-size:10px;color:var(--muted)}
-.devices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.device{min-height:145px}.device-top{display:flex;justify-content:space-between;align-items:center}.device-icon{font-size:22px}.device h3{font-size:13px;margin:13px 0 5px}.device p{font-size:10px;color:var(--muted);margin:0 0 13px}.toggle{border:0;border-radius:20px;padding:7px 13px;background:#263b4e;color:#b8c8d6;cursor:pointer;font-size:11px}.toggle.on{background:#124b43;color:#68f0bd}
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}.chart{height:170px;display:flex;align-items:end;gap:9px;padding:18px 4px 4px;border-bottom:1px solid var(--line)}.bar{flex:1;min-width:8px;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#2679db,#45d7ef);position:relative;opacity:.85}.bar span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted)}
-.log{display:grid;gap:9px}.logrow{display:flex;justify-content:space-between;gap:10px;font-size:11px;border-bottom:1px solid #173047;padding-bottom:8px}.logrow small{color:var(--muted)}
-textarea,input{width:100%;background:#071522;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;outline:none}textarea{min-height:80px;resize:vertical}.chatout{min-height:48px;color:var(--cyan);font-size:12px;line-height:1.8;margin:10px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{font-size:11px}.btn:active{transform:scale(.98)}
-.page{display:none}.page.active{display:block}.note{font-size:10px;color:var(--muted);line-height:1.8}.project{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0}.project input{max-width:130px}
-footer{text-align:center;color:#607c91;font-size:10px;padding:25px 10px}
-@media(max-width:850px){.grid,.devices{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:460px){header{padding:10px}.brand small{font-size:9px}.status{font-size:9px}main{padding:13px}.grid{gap:8px}.panel{padding:12px}.metric strong{font-size:22px}}
-</style>
-
-<style id="landscape-mode">
-/* TAHA LAB: landscape-first layout */
-html,body{width:100%;min-height:100%;overflow-x:hidden}
-@media (orientation:portrait){
-  body.landscape-required > *:not(#rotateNotice){visibility:hidden!important}
-  #rotateNotice{display:flex!important}
+:root{
+ --bg:#030914;--panel:#07182b;--panel2:#0a2038;--edge:#0879b8;--cyan:#12d9ff;
+ --blue:#168bff;--purple:#9857ff;--green:#00e6a0;--yellow:#ffc857;
+ --text:#e9f7ff;--muted:#89a9c2;--shadow:0 0 24px #00bfff24,inset 0 0 18px #007db51a;
 }
-#rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 20%,#123b5b,#06101d 70%);color:#e8f4ff;align-items:center;justify-content:center;text-align:center;padding:24px}
-#rotateNotice .rotate-card{max-width:360px;border:1px solid #26758c;background:#0c1b2c;border-radius:20px;padding:26px;box-shadow:0 0 35px #45d7ef25}
-#rotateNotice .rotate-icon{font-size:52px;color:#45d7ef;margin-bottom:12px}
-#rotateNotice h2{margin:8px 0;color:#45d7ef}
-#rotateNotice p{font-size:13px;line-height:2;color:#91a9bd}
-@media (orientation:landscape){
-  #rotateNotice{display:none!important}
-  main{max-width:none;width:100%;padding:16px 20px}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .devices{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .two{grid-template-columns:1.35fr 1fr}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 48% 0%,#0b3152 0,transparent 42%),linear-gradient(140deg,#020814,#061426 55%,#020814);overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:74px;display:grid;grid-template-columns:1.1fr 1fr 1.1fr;align-items:center;padding:8px 18px;border-bottom:1px solid #087ab866;background:#04101feF;box-shadow:0 5px 25px #00101e;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{height:48px;width:48px;border:1px solid var(--cyan);border-radius:13px;display:grid;place-items:center;font-size:23px;color:var(--cyan);box-shadow:0 0 18px #00d9ff55}
+.brand h1{font-size:22px;letter-spacing:1px;margin:0}.brand h1 span{color:var(--cyan)}.brand small{color:#82dfff;font-size:10px;letter-spacing:2px}
+.mission{text-align:center}.mission b{font-size:15px;letter-spacing:3px}.mission small{display:block;color:var(--muted);margin-top:5px;font-size:10px}
+.topright{display:flex;justify-content:flex-end;align-items:center;gap:10px}.clock{font-size:19px;color:var(--cyan);font-variant-numeric:tabular-nums}.clock small{display:block;color:var(--muted);font-size:9px;text-align:right}.online{border:1px solid #087e65;color:var(--green);padding:7px 10px;border-radius:20px;font-size:10px}
+.layout{display:grid;grid-template-columns:190px minmax(360px,1fr) 310px;gap:12px;padding:12px;max-width:1800px;margin:auto}
+.sidebar,.panel{background:linear-gradient(145deg,#0a2037ed,#041326f2);border:1px solid #0875ad;border-radius:15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sidebar{padding:12px;display:flex;flex-direction:column;min-height:calc(100vh - 100px)}
+.sidebar:before,.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#19dfff0c,transparent 35%,#287dff08)}
+.navtitle{font-size:9px;color:#5e9fbd;letter-spacing:2px;padding:8px 10px}
+.navbtn{width:100%;border:1px solid transparent;color:#b9d1e4;background:transparent;padding:12px 10px;border-radius:10px;text-align:right;margin:3px 0;font-size:12px;position:relative}
+.navbtn:hover,.navbtn.active{background:linear-gradient(90deg,#0b3150,#0a2542);border-color:#079bd1;color:#fff;box-shadow:0 0 16px #00bfff24}
+.navbtn.active{color:var(--cyan)}.navbtn .ico{display:inline-block;width:28px;font-size:17px;vertical-align:middle}
+.sidebottom{margin-top:auto;border-top:1px solid #16405b;padding:13px 5px 4px;color:var(--muted);font-size:10px;line-height:2}
+.sidebottom b{color:var(--cyan);font-size:15px}
+.center{min-width:0;display:flex;flex-direction:column;gap:12px}
+.hero{min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;padding:18px;background:radial-gradient(ellipse at 12% 50%,#064e7c77,transparent 50%),linear-gradient(135deg,#0a2440,#041326 65%);border:1px solid #05a8df;border-radius:17px;box-shadow:0 0 28px #00bfff32,inset 0 0 24px #008bd21a;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #0ba8dc22;left:-100px;top:50px;box-shadow:0 0 0 20px #0ba8dc09,0 0 0 45px #0ba8dc08,0 0 70px #009dff22;pointer-events:none}
+.heroMain{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--cyan)}
+.heroTitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.heroTitle h2{font-size:clamp(23px,3vw,34px);margin:0;letter-spacing:1px}.heroTitle span{color:var(--cyan);font-size:11px}
+.gemini{display:flex;align-items:center;gap:8px;color:#d7eaff;font-size:11px;margin:3px 0 12px}.gicon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4285f4,#34a853,#fbbc05,#ea4335,#4285f4);color:white;font-weight:bold}
+.chatarea{flex:1;min-height:155px;max-height:230px;overflow:auto;padding:12px 5px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;padding:12px 14px;border:1px solid #087eb9;border-radius:14px;background:#08213bcc;font-size:12px;line-height:1.9;box-shadow:0 0 14px #007dba16}
+.bubble.user{align-self:flex-start;border-color:#5142a0;background:#171b3d}.bubble.bot{align-self:flex-end}
+.bubble strong{color:var(--cyan)}
+.chatinput{display:flex;gap:8px;margin-top:8px}.chatinput textarea{flex:1;min-width:0;height:52px;resize:none;background:#031225;border:1px solid #087fba;border-radius:12px;padding:12px;color:white;outline:none;font-size:12px}.send{width:55px;border:1px solid #26dfff;border-radius:12px;background:linear-gradient(145deg,#00bce8,#0871d6);color:#fff;font-size:20px;box-shadow:0 0 18px #00bfff44}
+.quickprompts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.chip{border:1px solid #087bb2;background:#061b30;color:#c8eaff;padding:7px 10px;border-radius:20px;font-size:10px}
+.heroArt{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}.orb{width:150px;height:150px;border-radius:50%;border:1px solid #10cfff88;display:grid;place-items:center;background:radial-gradient(circle,#0c4970,#061b35 62%,transparent 68%);box-shadow:0 0 25px #00cfff55,0 0 0 15px #00bfff0d,0 0 0 32px #00bfff09;font-size:64px;color:#80eaff;text-shadow:0 0 25px #00cfff}
+.orbLabel{position:absolute;bottom:15px;text-align:center;color:var(--cyan);font-size:10px;letter-spacing:2px}
+.bottomgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.panel{padding:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panelhead h3{margin:0;font-size:13px}.panelhead small{font-size:9px;color:var(--cyan);letter-spacing:1px}
+.projects{display:grid;gap:10px}.project{display:grid;grid-template-columns:35px 1fr 34px;gap:9px;align-items:center}.projectIcon{height:34px;width:34px;border-radius:9px;background:#123452;display:grid;place-items:center;font-size:18px}.project b{font-size:11px}.project small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.progress{height:5px;background:#18364e;border-radius:5px;margin-top:6px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#078dff,#14e3e7);border-radius:5px}.pct{font-size:10px;color:#d7efff;text-align:left}
+.toolsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tool{border:1px solid #095b8b;background:#061a30;border-radius:10px;padding:12px 5px;text-align:center;color:#d9efff;font-size:10px}.tool span{display:block;font-size:22px;margin-bottom:6px;color:var(--cyan)}
+.rightcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 8px}
+.gauge{text-align:center}.ring{--val:68;width:75px;height:75px;margin:auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gcolor,var(--cyan)) calc(var(--val)*1%),#17334a 0);position:relative}
+.ring:before{content:"";position:absolute;inset:7px;background:#081a2e;border-radius:50%}.ring b{position:relative;font-size:14px}.gauge small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.devices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.device{border:1px solid #11557e;border-radius:11px;background:#061a30;padding:12px 7px;text-align:center}
+.device .dico{font-size:23px}.device b{display:block;font-size:10px;margin:5px 0}.device small{font-size:9px;color:var(--muted)}
+.switch{margin-top:8px;border:1px solid #34516a;background:#132d43;color:#c2d5e5;padding:6px 10px;border-radius:20px;font-size:9px}
+.switch.on{border-color:#008f70;color:#58f6bd;background:#073b36}
+.quicklinks{display:grid;gap:5px}.quicklink{display:flex;align-items:center;gap:9px;padding:7px 4px;color:#d9edff;text-decoration:none;font-size:10px;border-bottom:1px solid #15324a}.quicklink span{font-size:18px;width:24px}
+.footer{text-align:center;color:#577c98;font-size:9px;padding:8px}
+.page{display:none}.page.active{display:block}.hiddenpage{min-height:70vh}.simplegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.statusline{font-size:11px;color:var(--muted);line-height:2}.field{width:100%;padding:11px;background:#031225;color:white;border:1px solid #12577c;border-radius:9px;margin:6px 0}
+#rotateNotice{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:150px minmax(330px,1fr) 260px}.hero{grid-template-columns:1fr 130px}.orb{width:115px;height:115px;font-size:48px}}
+@media(max-width:760px){.topbar{grid-template-columns:1fr auto;height:62px;padding:6px 10px}.mission{display:none}.brand h1{font-size:17px}.brandmark{width:39px;height:39px}.clock{font-size:15px}.layout{grid-template-columns:1fr;padding:8px}.sidebar{min-height:unset;display:block;padding:7px;order:0}.navtitle,.sidebottom{display:none}.navlist{display:flex;overflow:auto;gap:5px}.navbtn{width:auto;white-space:nowrap;margin:0;padding:9px;font-size:10px}.navbtn .ico{width:auto;margin-left:4px}.center{order:1}.rightcol{order:2;display:grid;grid-template-columns:1fr 1fr}.hero{min-height:360px;grid-template-columns:1fr 95px;padding:12px}.orb{width:85px;height:85px;font-size:38px}.heroTitle h2{font-size:22px}.bottomgrid{grid-template-columns:1fr}.panel{padding:11px}.chatarea{max-height:175px}.gauges{gap:9px 4px}.ring{width:62px;height:62px}.devices{gap:6px}}
+@media(max-width:430px){.rightcol{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroArt{display:none}.toolsgrid{grid-template-columns:repeat(3,1fr)}.hero{min-height:330px}}
+@media (orientation:portrait) and (min-width:500px){
+ #rotateNotice{display:flex;position:fixed;inset:0;z-index:9999;background:#030914;align-items:center;justify-content:center;text-align:center;padding:20px}
+ #rotateNotice div{max-width:320px;border:1px solid #078fca;background:#07182b;padding:25px;border-radius:18px}
+ #rotateNotice strong{display:block;color:var(--cyan);font-size:19px;margin:12px}
+ #rotateNotice p{font-size:12px;line-height:2;color:var(--muted)}
 }
 </style>
-
 </head>
-<body class="landscape-required">
-<div id="rotateNotice"><div class="rotate-card"><div class="rotate-icon">⟳</div><h2>TAHA LAB · LANDSCAPE MODE</h2><p>برای تجربه کامل مرکز فرماندهی، گوشی را افقی بچرخانید.</p><p>در بعضی مرورگرها چرخش خودکار توسط سایت پشتیبانی نمی‌شود.</p></div></div><header><div class="brand"><div class="logo">TL</div><div><b>TAHA LAB <span style="color:var(--cyan)">V2</span></b><small>MISSION CONTROL SYSTEM</small></div></div><div class="status">● SYSTEM ONLINE · DEMO</div></header>
-<nav>
-<button class="active" data-page="home">مرکز فرماندهی</button><button data-page="devices">کنترل تجهیزات</button><button data-page="telemetry">تله‌متری</button><button data-page="nova">NOVA CORE</button><button data-page="projects">پروژه‌ها</button><button data-page="settings">تنظیمات</button>
-</nav>
-<main>
-<section class="page active" id="home">
-<div class="hero"><div><div class="eyebrow">NASA × SPACEX × JARVIS</div><h1>مرکز فرماندهی کارگاه</h1><div class="sub">خوش اومدی فرمانده؛ وضعیت آزمایشگاه رو از اینجا مدیریت کن.</div></div><div class="sub" id="clock">--:--:--</div></div>
-<div class="grid">
-<div class="panel metric"><label>وضعیت سیستم</label><strong style="color:var(--green)">ONLINE</strong><small>رابط کاربری فعال</small></div>
-<div class="panel metric"><label>دستگاه‌های روشن</label><strong id="onCount">۰ / ۴</strong><small>کنترل آزمایشی</small></div>
-<div class="panel metric"><label>دمای محیط</label><strong>۲۴.۶°</strong><small>داده نمونه · سنسور متصل نیست</small></div>
-<div class="panel metric"><label>ولتاژ ورودی</label><strong>۵.۰ V</strong><small>مقدار نمایشی</small></div>
-</div>
-<div class="section-title"><h2>وضعیت تجهیزات</h2><span>DEVICE STATUS</span></div>
-<div class="devices" id="homeDevices"></div>
-<div class="two">
-<div><div class="section-title"><h2>نمودار فعالیت</h2><span>SIMULATED TELEMETRY</span></div><div class="panel"><div class="chart">
-<div class="bar" style="height:40%"><span>۰۸</span></div><div class="bar" style="height:62%"><span>۱۰</span></div><div class="bar" style="height:48%"><span>۱۲</span></div><div class="bar" style="height:82%"><span>۱۴</span></div><div class="bar" style="height:58%"><span>۱۶</span></div><div class="bar" style="height:72%"><span>۱۸</span></div><div class="bar" style="height:45%"><span>۲۰</span></div>
-</div><p class="note">این نمودار نمونه‌ی نمایشی است و هنوز از ESP32 داده دریافت نمی‌کند.</p></div></div>
-<div><div class="section-title"><h2>گزارش رویدادها</h2><span>EVENT LOG</span></div><div class="panel log" id="logs"><div class="logrow"><span>سیستم رابط کاربری راه‌اندازی شد</span><small>اکنون</small></div></div></div>
-</div>
-</section>
-<section class="page" id="devices"><div class="hero"><div><div class="eyebrow">HARDWARE CONTROL</div><h1>کنترل تجهیزات</h1><div class="sub">کلیدها فعلاً نمایشی‌اند و به سخت‌افزار وصل نیستند.</div></div></div><div class="devices" id="allDevices"></div></section>
-<section class="page" id="telemetry"><div class="eyebrow">LIVE DATA CENTER</div><h1>تله‌متری</h1><div class="grid"><div class="panel metric"><label>دما</label><strong>۲۴.۶ °C</strong><small>نمونه</small></div><div class="panel metric"><label>رطوبت</label><strong>۴۸٪</strong><small>نمونه</small></div><div class="panel metric"><label>ولتاژ</label><strong>۵.۰ V</strong><small>نمونه</small></div><div class="panel metric"><label>اتصال ESP32</label><strong style="color:var(--yellow)">OFFLINE</strong><small>هنوز پیکربندی نشده</small></div></div><div class="panel" style="margin-top:12px"><p class="note">برای نمایش داده واقعی باید ابتدا برنامه‌ی مخصوص ESP32 نصب و ارتباط شبکه‌ای آن راه‌اندازی شود. اعداد این صفحه صرفاً نمونه هستند.</p></div></section>
-<section class="page" id="nova">
-<div class="eyebrow">NOVA CORE · INTELLIGENCE HUB</div>
-<h1>مرکز هوش نوا</h1>
-<div class="sub" style="margin-bottom:14px">رابط دستیار TAHA LAB · گفت‌وگوی محلی و ابزارهای مهندسی</div>
-<div class="two">
-  <div class="panel">
-    <div class="device-top"><b>💠 گفت‌وگو با نوا</b><span class="status">LOCAL MODE</span></div>
-    <div id="novaHistory" style="height:260px;overflow:auto;background:#071522;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:12px;line-height:1.9">
-      <div style="color:var(--cyan)">نوا: سلام فرمانده! من در حالت محلی آماده‌ام. برای پاسخ‌های عمومی و هوشمند می‌تونی از Gemini رسمی هم استفاده کنی.</div>
-    </div>
-    <textarea id="novaInput" placeholder="پیامت رو برای نوا بنویس..." style="min-height:75px"></textarea>
-    <div class="actions">
-      <button class="btn primary" id="novaSend">ارسال</button>
-      <button class="btn" id="novaClear">پاک‌کردن گفت‌وگو</button>
-      <button class="btn" id="novaGemini">بازکردن Gemini ↗</button>
-    </div>
-    <p class="note">حالت محلی پاسخ‌های هوش مصنوعی ابری تولید نمی‌کند. دکمه Gemini سرویس رسمی را جداگانه باز می‌کند؛ در صورت نیاز باید وارد حساب مجاز خودت شوی.</p>
+<body>
+<div id="rotateNotice"><div><div style="font-size:42px">⟳</div><strong>TAHA LAB · LANDSCAPE</strong><p>برای مشاهده کامل مرکز فرماندهی، گوشی را افقی بچرخانید.</p></div></div>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">⚗</div><div><h1>TAHA LAB <span>V3</span></h1><small>DREAM · BUILD · INNOVATE</small></div></div>
+ <div class="mission"><b>NASA　×　SpaceX　×　JARVIS</b><small>SMART WORKSHOP CONTROL CENTER</small></div>
+ <div class="topright"><div class="clock"><span id="clock">--:--:--</span><small id="date">MISSION TIME</small></div><div class="online">● SYSTEM ONLINE</div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="navtitle">MAIN SYSTEMS</div>
+ <div class="navlist">
+  <button class="navbtn active" data-page="dashboard"><span class="ico">⌂</span>داشبورد</button>
+  <button class="navbtn" data-page="nova"><span class="ico">✧</span>NOVA CORE</button>
+  <button class="navbtn" data-page="control"><span class="ico">🎮</span>کنترل تجهیزات</button>
+  <button class="navbtn" data-page="telemetry"><span class="ico">▥</span>تله‌متری</button>
+  <button class="navbtn" data-page="projects"><span class="ico">▣</span>پروژه‌ها</button>
+  <button class="navbtn" data-page="tools"><span class="ico">⚙</span>ابزارها</button>
+  <button class="navbtn" data-page="settings"><span class="ico">☷</span>تنظیمات</button>
+ </div>
+ <div class="sidebottom"><b>TAHA LAB</b><br>BEYOND LIMITS… 🚀<br><span id="connectionText">NOVA CORE · LOCAL UI</span></div>
+</aside>
+<main class="center">
+<section class="page active" id="dashboard">
+ <div class="hero">
+  <div class="heroMain">
+   <div class="kicker">PERSONAL AI · WORKSHOP INTELLIGENCE</div>
+   <div class="heroTitle"><h2>NOVA CORE</h2><span>✦ YOUR AI ASSISTANT</span></div>
+   <div class="gemini"><span class="gicon">G</span><span>Google Gemini · <b style="color:var(--green)">میان‌بر رسمی</b></span></div>
+   <div class="chatarea" id="chat">
+    <div class="bubble bot"><strong>نوا:</strong> سلام طاها! 👋 به مرکز فرماندهی TAHA LAB خوش اومدی. امروز چه پروژه‌ای رو جلو ببریم؟</div>
+   </div>
+   <div class="chatinput"><textarea id="message" placeholder="سؤالت رو اینجا بنویس..."></textarea><button class="send" id="send">➤</button></div>
+   <div class="quickprompts"><button class="chip" data-prompt="برای ESP32 یک چک‌لیست شروع پروژه بده">📊 راهنمای ESP32</button><button class="chip" data-prompt="یک ایده پروژه جدید پیشنهاد بده">💡 ایده پروژه جدید</button><button class="chip" data-prompt="مفهوم این مدار را ساده توضیح بده">توضیح مدار</button><button class="chip" id="openGemini">بازکردن Gemini ↗</button></div>
   </div>
-  <div class="panel">
-    <b>🧠 ابزارهای مهندسی نوا</b>
-    <p class="note">میان‌برهای کاربردی برای کارهای TAHA LAB</p>
-    <div class="actions" style="display:grid">
-      <button class="btn" data-prompt="برای شروع یک پروژه با ESP32 یک چک‌لیست مرحله‌ای و ایمن تهیه کن.">چک‌لیست پروژه ESP32</button>
-      <button class="btn" data-prompt="برای عیب‌یابی یک مدار الکترونیکی، چه اطلاعاتی باید جمع‌آوری کنم؟">راهنمای عیب‌یابی مدار</button>
-      <button class="btn" data-prompt="یک برنامه هفتگی برای پیشبرد پروژه‌های TAHA LAB پیشنهاد بده.">برنامه‌ریزی کارگاه</button>
-      <button class="btn" data-prompt="مفهوم ورودی و خروجی دیجیتال در آردوینو را ساده توضیح بده.">آموزش آردوینو</button>
-    </div>
-    <div class="section-title"><h2>وضعیت اتصال</h2><span>CONNECTION STATUS</span></div>
-    <div class="log">
-      <div class="logrow"><span>رابط NOVA CORE</span><small style="color:var(--green)">فعال</small></div>
-      <div class="logrow"><span>Gemini</span><small style="color:var(--yellow)">میان‌بر رسمی</small></div>
-      <div class="logrow"><span>اتصال API مستقیم</span><small style="color:var(--muted)">پیکربندی نشده</small></div>
-      <div class="logrow"><span>ESP32</span><small style="color:var(--yellow)">آماده اتصال آینده</small></div>
-    </div>
-  </div>
-</div>
+  <div class="heroArt"><div class="orb">✧</div><div class="orbLabel">NOVA INTELLIGENCE</div></div>
+ </div>
+ <div class="bottomgrid">
+  <div class="panel"><div class="panelhead"><h3>📁 مدیریت پروژه‌ها</h3><small>PROJECT MANAGER</small></div><div class="projects">
+   <div class="project"><div class="projectIcon">🤖</div><div><b>هوشمندسازی کارگاه</b><small>در حال توسعه</small><div class="progress"><i style="width:35%"></i></div></div><div class="pct">۳۵٪</div></div>
+   <div class="project"><div class="projectIcon">▦</div><div><b>داشبورد ESP32</b><small>طراحی رابط کاربری</small><div class="progress"><i style="width:75%"></i></div></div><div class="pct">۷۵٪</div></div>
+   <div class="project"><div class="projectIcon">🦾</div><div><b>بازوی رباتیک</b><small>مرحله ایده‌پردازی</small><div class="progress"><i style="width:10%"></i></div></div><div class="pct">۱۰٪</div></div>
+  </div></div>
+  <div class="panel"><div class="panelhead"><h3>🛠 ابزارهای نوا</h3><small>QUICK TOOLS</small></div><div class="toolsgrid">
+   <button class="tool" data-tool="code"><span>⌘</span>راهنمای کدنویسی</button><button class="tool" data-tool="circuit"><span>▦</span>تحلیل مدار</button><button class="tool" data-tool="calc"><span>∑</span>ماشین‌حساب</button><button class="tool" data-tool="notes"><span>▤</span>یادداشت‌ها</button><button class="tool" data-tool="ideas"><span>✧</span>ایده‌پرداز</button><button class="tool" data-tool="gemini"><span>G</span>Gemini</button>
+  </div></div>
+ </div>
 </section>
-<section class="page" id="projects"><div class="eyebrow">MISSION PROJECTS</div><h1>مدیریت پروژه‌ها</h1><div class="panel"><div class="project"><div><b>هوشمندسازی TAHA LAB</b><div class="note">راه‌اندازی کنترلر و سنسورها</div></div><input type="range" min="0" max="100" value="20"></div><div class="project"><div><b>داشبورد ESP32</b><div class="note">طراحی رابط و اتصال سخت‌افزار</div></div><input type="range" min="0" max="100" value="65"></div><div class="project"><div><b>رباتیک و بازوی مکانیکی</b><div class="note">برنامه‌ریزی و نمونه‌سازی</div></div><input type="range" min="0" max="100" value="5"></div></div></section>
-<section class="page" id="settings"><div class="eyebrow">SYSTEM CONFIGURATION</div><h1>تنظیمات اتصال</h1><div class="panel"><label class="sub">آدرس ESP32 در شبکه محلی</label><input id="espUrl" placeholder="مثلاً http://192.168.1.50"><div class="actions"><button class="btn primary" id="testConn">بررسی اتصال</button><button class="btn" id="saveUrl">ذخیره آدرس</button></div><p id="connResult" class="chatout">اتصال سخت‌افزاری هنوز فعال نشده است.</p><p class="note">این نسخه برای اتصال واقعی به firmware سازگار نیاز دارد. صرف وارد کردن IP به‌تنهایی کافی نیست.</p></div></section>
-<footer>TAHA LAB V2 · MISSION CONTROL · BUILT FOR DISCOVERY</footer>
+<section class="page hiddenpage" id="nova"><div class="panel"><div class="panelhead"><h3>✧ NOVA CORE — مرکز دستیار</h3><small>LOCAL INTERFACE</small></div><p class="statusline">رابط گفت‌وگو در این نسخه آماده است. پاسخ‌های هوشمند ابری با بازکردن Gemini در سرویس رسمی انجام می‌شوند؛ این پنل به‌تنهایی مدل زبانی اجرا نمی‌کند.</p><button class="chip" id="openGemini2">ورود به Gemini ↗</button></div></section>
+<section class="page hiddenpage" id="control"><div class="panel"><div class="panelhead"><h3>🎮 کنترل تجهیزات کارگاه</h3><small>DEMO CONTROLS</small></div><div class="devices" id="deviceList"></div><p class="statusline">کلیدها فعلاً نمایشی هستند و به ESP32 فرمان واقعی نمی‌فرستند.</p></div></section>
+<section class="page hiddenpage" id="telemetry"><div class="panel"><div class="panelhead"><h3>▥ تله‌متری سیستم</h3><small>SIMULATED DATA</small></div><div class="gauges"><div class="gauge"><div class="ring" style="--val:32;--gcolor:#13cfff"><b>۳۲٪</b></div><small>CPU · نمونه</small></div><div class="gauge"><div class="ring" style="--val:68;--gcolor:#9857ff"><b>۶۸٪</b></div><small>RAM · نمونه</small></div><div class="gauge"><div class="ring" style="--val:54;--gcolor:#00e6a0"><b>۵۴٪</b></div><small>Storage · نمونه</small></div><div class="gauge"><div class="ring" style="--val:80;--gcolor:#ff9b37"><b>۱۲ms</b></div><small>Network · نمونه</small></div></div></div></section>
+<section class="page hiddenpage" id="projects"><div class="panel"><div class="panelhead"><h3>📁 پروژه‌های TAHA LAB</h3><small>MISSION PROJECTS</small></div><div class="projects"><div class="project"><div class="projectIcon">🤖</div><div><b>هوشمندسازی کارگاه</b><small>در حال توسعه</small><div class="progress"><i style="width:35%"></i></div></div><div class="pct">۳۵٪</div></div><div class="project"><div class="projectIcon">▦</div><div><b>داشبورد ESP32</b><small>طراحی رابط</small><div class="progress"><i style="width:75%"></i></div></div><div class="pct">۷۵٪</div></div></div></div></section>
+<section class="page hiddenpage" id="tools"><div class="panel"><div class="panelhead"><h3>🛠 ابزارهای مهندسی</h3><small>ENGINEERING TOOLS</small></div><div class="toolsgrid"><button class="tool" data-tool="code"><span>⌘</span>کدنویسی</button><button class="tool" data-tool="circuit"><span>▦</span>مدار</button><button class="tool" data-tool="calc"><span>∑</span>محاسبات</button><button class="tool" data-tool="notes"><span>▤</span>یادداشت</button><button class="tool" data-tool="ideas"><span>✧</span>ایده‌ها</button><button class="tool" data-tool="gemini"><span>G</span>Gemini</button></div></div></section>
+<section class="page hiddenpage" id="settings"><div class="panel"><div class="panelhead"><h3>⚙ تنظیمات اتصال</h3><small>SYSTEM SETTINGS</small></div><label class="statusline">آدرس ESP32 (برای مرحله اتصال آینده)</label><input class="field" id="espUrl" placeholder="http://192.168.1.50"><button class="chip" id="saveUrl">ذخیره در همین مرورگر</button><p class="statusline" id="saveResult">اتصال سخت‌افزاری هنوز پیکربندی نشده است.</p><p class="statusline">کلید API را داخل این فایل HTML وارد نکن؛ برای اتصال واقعی باید از سرور واسط امن استفاده شود.</p></div></section>
 </main>
+<aside class="rightcol">
+ <div class="panel"><div class="panelhead"><h3>⌁ تله‌متری سیستم</h3><small style="color:var(--green)">● DEMO</small></div><div class="gauges">
+  <div class="gauge"><div class="ring" style="--val:32;--gcolor:#12cfff"><b>۳۲٪</b></div><small>CPU</small></div>
+  <div class="gauge"><div class="ring" style="--val:68;--gcolor:#9857ff"><b>۶۸٪</b></div><small>RAM</small></div>
+  <div class="gauge"><div class="ring" style="--val:54;--gcolor:#00e6a0"><b>۵۴٪</b></div><small>Storage</small></div>
+  <div class="gauge"><div class="ring" style="--val:82;--gcolor:#ff9b37"><b>۱۲ms</b></div><small>Network</small></div>
+ </div><div style="height:40px;margin-top:12px;border-bottom:1px solid #17405b;position:relative;overflow:hidden"><svg viewBox="0 0 300 45" preserveAspectRatio="none" width="100%" height="45"><polyline points="0,30 18,18 35,28 52,12 70,24 88,9 105,30 122,17 140,27 158,8 176,23 194,17 212,30 230,8 248,20 266,12 284,28 300,15" fill="none" stroke="#12d9ff" stroke-width="2"/></svg></div><p class="statusline">داده‌ها نمایشی هستند؛ هنوز سنسوری متصل نیست.</p></div>
+ <div class="panel"><div class="panelhead"><h3>🎮 کنترل تجهیزات</h3><small>DEVICE CONTROL</small></div><div class="devices" id="sideDevices"></div></div>
+ <div class="panel"><div class="panelhead"><h3>★ دسترسی سریع</h3><small>QUICK ACCESS</small></div><div class="quicklinks"><a class="quicklink" href="https://gemini.google.com/" target="_blank" rel="noopener"><span>🌈</span>Google Gemini ↗</a><a class="quicklink" href="https://chatgpt.com/" target="_blank" rel="noopener"><span>✳</span>ChatGPT ↗</a><a class="quicklink" href="https://github.com/taz713706-boop/taha-lab" target="_blank" rel="noopener"><span>⌘</span>GitHub TAHA LAB ↗</a></div></div>
+</aside>
+</div>
+<div class="footer">TAHA LAB V3 · NOVA CORE · DREAM · BUILD · INNOVATE</div>
 <script>
-const devices=[{id:'light',icon:'💡',name:'چراغ میز کار',desc:'روشنایی میز اصلی'},{id:'fan',icon:'🌀',name:'فن تهویه',desc:'تهویه هوای کارگاه'},{id:'strip',icon:'🌈',name:'نورپردازی محیط',desc:'نور LED محیطی'},{id:'aux',icon:'🔌',name:'خروجی کمکی',desc:'کانال کمکی آزمایشی'}];
-const states={light:false,fan:false,strip:false,aux:false};
-function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-function renderDevices(){let html=devices.map(d=>`<div class="panel device"><div class="device-top"><span class="device-icon">${d.icon}</span><span class="sub" id="state-${d.id}">${states[d.id]?'روشن':'خاموش'}</span></div><h3>${d.name}</h3><p>${d.desc}</p><button class="toggle ${states[d.id]?'on':''}" data-toggle="${d.id}">${states[d.id]?'خاموش کردن':'روشن کردن'}</button></div>`).join('');document.getElementById('homeDevices').innerHTML=html;document.getElementById('allDevices').innerHTML=html;document.getElementById('onCount').textContent=fa(Object.values(states).filter(Boolean).length)+' / ۴';document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let id=b.dataset.toggle;states[id]=!states[id];renderDevices();log(devices.find(x=>x.id===id).name+' '+(states[id]?'روشن شد':'خاموش شد')+' · حالت نمایشی')})}
-function log(t){let box=document.getElementById('logs');let row=document.createElement('div');row.className='logrow';let a=document.createElement('span');a.textContent=t;let b=document.createElement('small');b.textContent='اکنون';row.append(a,b);box.prepend(row);while(box.children.length>6)box.lastChild.remove()}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page))});
-document.getElementById('sendCmd').onclick=()=>{let q=document.getElementById('command').value.trim(),r=document.getElementById('reply');if(!q){r.textContent='اول یک فرمان بنویس.';return}let d=devices.find(x=>q.includes(x.name)||q.includes(x.id));if(d&&/روشن/.test(q)){states[d.id]=true;renderDevices();r.textContent='فرمان روشن‌کردن '+d.name+' در حالت نمایشی اجرا شد.'}else if(d&&/خاموش/.test(q)){states[d.id]=false;renderDevices();r.textContent='فرمان خاموش‌کردن '+d.name+' در حالت نمایشی اجرا شد.'}else{r.textContent='فرمان دریافت شد؛ برای اجرای واقعی باید اتصال ESP32 و فرمان‌های آن پیاده‌سازی شوند.'}log('فرمان نوا: '+q)};
-document.getElementById('voiceBtn').onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('reply').textContent='تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود.';return}let s=new SR();s.lang='fa-IR';s.onresult=e=>{document.getElementById('command').value=e.results[0][0].transcript};s.start()};
-document.getElementById('saveUrl').onclick=()=>{localStorage.setItem('tahaEspUrl',document.getElementById('espUrl').value.trim());document.getElementById('connResult').textContent='آدرس در همین مرورگر ذخیره شد.'};
-document.getElementById('espUrl').value=localStorage.getItem('tahaEspUrl')||'';
-document.getElementById('testConn').onclick=async()=>{let u=document.getElementById('espUrl').value.trim(),r=document.getElementById('connResult');if(!u){r.textContent='ابتدا آدرس ESP32 را وارد کن.';return}r.textContent='در حال بررسی...';try{let x=await fetch(u.replace(/\/$/,'')+'/api/status',{mode:'cors'});r.textContent=x.ok?'پاسخ دریافت شد؛ بررسی ساختار firmware لازم است.':'دستگاه پاسخ خطا داد: '+x.status}catch(e){r.textContent='ارتباط برقرار نشد. مطمئن شو ESP32 روشن و در همان شبکه Wi-Fi است.'}};
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('fa-IR')}setInterval(tick,1000);tick();renderDevices();
-
-const novaHistory=document.getElementById('novaHistory');
-function novaAdd(who,msg,color){const line=document.createElement('div');line.style.margin='7px 0';const name=document.createElement('b');name.style.color=color;name.textContent=who+': ';const body=document.createElement('span');body.textContent=msg;line.append(name,body);novaHistory.appendChild(line);novaHistory.scrollTop=novaHistory.scrollHeight}
-document.getElementById('novaSend').onclick=()=>{const input=document.getElementById('novaInput');const msg=input.value.trim();if(!msg)return;novaAdd('تو',msg,'#e8f4ff');novaAdd('نوا','پیامت در این نسخه داخل مرورگر ثبت شد. برای پاسخ هوشمند، از دکمه Gemini استفاده کن یا بعداً یک اتصال مجاز و امن به سرویس هوش مصنوعی پیکربندی می‌کنیم.','#45d7ef');input.value=''};
-document.getElementById('novaInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('novaSend').click()}});
-document.getElementById('novaClear').onclick=()=>{novaHistory.innerHTML='';novaAdd('نوا','گفت‌وگو پاک شد. آماده‌ام!','#45d7ef')};
-document.getElementById('novaGemini').onclick=()=>window.open('https://gemini.google.com/','_blank','noopener');
-document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{document.getElementById('novaInput').value=b.dataset.prompt;document.getElementById('novaInput').focus()});
-
-
-// Best-effort landscape orientation lock. Browsers may require fullscreen and a user gesture.
-async function requestLandscape(){
-  try{
-    if(screen.orientation && screen.orientation.lock){
-      if(!document.fullscreenElement && document.documentElement.requestFullscreen){
-        await document.documentElement.requestFullscreen().catch(()=>{});
-      }
-      await screen.orientation.lock('landscape');
-    }
-  }catch(e){ /* Unsupported or blocked: portrait notice asks the user to rotate manually. */ }
-}
-document.addEventListener('pointerdown',function firstGesture(){
-  requestLandscape();
-  document.removeEventListener('pointerdown',firstGesture);
-},{once:true});
-
+const devices=[{id:'light',icon:'💡',name:'چراغ‌ها'},{id:'fan',icon:'🌀',name:'فن'},{id:'motor',icon:'🦾',name:'موتور'},{id:'relay',icon:'⏻',name:'رله'}];const deviceState={light:false,fan:false,motor:false,relay:false};
+function drawDevices(){const markup=devices.map(d=>`<div class="device"><div class="dico">${d.icon}</div><b>${d.name}</b><small>کنترل نمایشی</small><br><button class="switch ${deviceState[d.id]?'on':''}" data-switch="${d.id}">${deviceState[d.id]?'روشن':'خاموش'}</button></div>`).join('');document.getElementById('deviceList').innerHTML=markup;document.getElementById('sideDevices').innerHTML=markup;document.querySelectorAll('[data-switch]').forEach(btn=>btn.onclick=()=>{let id=btn.dataset.switch;deviceState[id]=!deviceState[id];drawDevices()})}
+function clockTick(){let n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('fa-IR');document.getElementById('date').textContent=n.toLocaleDateString('fa-IR',{weekday:'short',day:'numeric',month:'short'})}setInterval(clockTick,1000);clockTick();drawDevices();
+document.querySelectorAll('.navbtn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page))}));
+function addBubble(who,text,cls){let b=document.createElement('div');b.className='bubble '+cls;b.textContent=who+': '+text;document.getElementById('chat').appendChild(b);document.getElementById('chat').scrollTop=999999}
+function sendMsg(){let el=document.getElementById('message'),v=el.value.trim();if(!v)return;addBubble('تو',v,'user');addBubble('نوا','پیامت ثبت شد. برای پاسخ هوشمند از Gemini رسمی استفاده کن؛ این پنل فعلاً رابط محلی است و به مدل ابری متصل نیست.','bot');el.value=''}
+document.getElementById('send').onclick=sendMsg;document.getElementById('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{document.getElementById('message').value=b.dataset.prompt;document.getElementById('message').focus()});
+function openGemini(){window.open('https://gemini.google.com/','_blank','noopener')}document.getElementById('openGemini').onclick=openGemini;document.getElementById('openGemini2').onclick=openGemini;
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{let t=b.dataset.tool;if(t==='gemini')openGemini();else{let prompts={code:'برای برنامه‌نویسی ESP32 راهنمایی می‌خواهم.',circuit:'می‌خواهم یک مدار را بررسی کنم.',calc:'در محاسبات الکترونیک کمکم کن.',notes:'می‌خواهم یادداشت پروژه ثبت کنم.',ideas:'چند ایده برای پروژه کارگاهی بده.'};document.querySelector('[data-page="nova"]').click();document.getElementById('message').value=prompts[t]||'';document.getElementById('message').focus()}});
+document.getElementById('saveUrl').onclick=()=>{localStorage.setItem('tahaLabEspUrl',document.getElementById('espUrl').value);document.getElementById('saveResult').textContent='آدرس در مرورگر ذخیره شد؛ اتصال واقعی هنوز فعال نیست.'};document.getElementById('espUrl').value=localStorage.getItem('tahaLabEspUrl')||'';
 </script>
 </body></html>
