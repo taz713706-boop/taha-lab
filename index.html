@@ -208,4 +208,4 @@ $('#help').addEventListener('click',()=>toast('این نسخه نمایشی اس
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const id=b.dataset.section;if(id==='hardware'||id==='nova'||id==='logs')document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'});else toast('بخش '+b.textContent.trim()+' در نقشه راه نسخه بعدی قرار دارد.');}));
 </script>
 </body>
-  </html>
+</html>
