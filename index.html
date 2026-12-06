@@ -25,9 +25,31 @@ footer{text-align:center;color:#607c91;font-size:10px;padding:25px 10px}
 @media(max-width:850px){.grid,.devices{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media(max-width:460px){header{padding:10px}.brand small{font-size:9px}.status{font-size:9px}main{padding:13px}.grid{gap:8px}.panel{padding:12px}.metric strong{font-size:22px}}
 </style>
+
+<style id="landscape-mode">
+/* TAHA LAB: landscape-first layout */
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+@media (orientation:portrait){
+  body.landscape-required > *:not(#rotateNotice){visibility:hidden!important}
+  #rotateNotice{display:flex!important}
+}
+#rotateNotice{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 20%,#123b5b,#06101d 70%);color:#e8f4ff;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rotateNotice .rotate-card{max-width:360px;border:1px solid #26758c;background:#0c1b2c;border-radius:20px;padding:26px;box-shadow:0 0 35px #45d7ef25}
+#rotateNotice .rotate-icon{font-size:52px;color:#45d7ef;margin-bottom:12px}
+#rotateNotice h2{margin:8px 0;color:#45d7ef}
+#rotateNotice p{font-size:13px;line-height:2;color:#91a9bd}
+@media (orientation:landscape){
+  #rotateNotice{display:none!important}
+  main{max-width:none;width:100%;padding:16px 20px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .devices{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .two{grid-template-columns:1.35fr 1fr}
+}
+</style>
+
 </head>
-<body>
-<header><div class="brand"><div class="logo">TL</div><div><b>TAHA LAB <span style="color:var(--cyan)">V2</span></b><small>MISSION CONTROL SYSTEM</small></div></div><div class="status">● SYSTEM ONLINE · DEMO</div></header>
+<body class="landscape-required">
+<div id="rotateNotice"><div class="rotate-card"><div class="rotate-icon">⟳</div><h2>TAHA LAB · LANDSCAPE MODE</h2><p>برای تجربه کامل مرکز فرماندهی، گوشی را افقی بچرخانید.</p><p>در بعضی مرورگرها چرخش خودکار توسط سایت پشتیبانی نمی‌شود.</p></div></div><header><div class="brand"><div class="logo">TL</div><div><b>TAHA LAB <span style="color:var(--cyan)">V2</span></b><small>MISSION CONTROL SYSTEM</small></div></div><div class="status">● SYSTEM ONLINE · DEMO</div></header>
 <nav>
 <button class="active" data-page="home">مرکز فرماندهی</button><button data-page="devices">کنترل تجهیزات</button><button data-page="telemetry">تله‌متری</button><button data-page="nova">NOVA CORE</button><button data-page="projects">پروژه‌ها</button><button data-page="settings">تنظیمات</button>
 </nav>
@@ -113,6 +135,23 @@ document.getElementById('novaInput').addEventListener('keydown',e=>{if(e.key==='
 document.getElementById('novaClear').onclick=()=>{novaHistory.innerHTML='';novaAdd('نوا','گفت‌وگو پاک شد. آماده‌ام!','#45d7ef')};
 document.getElementById('novaGemini').onclick=()=>window.open('https://gemini.google.com/','_blank','noopener');
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{document.getElementById('novaInput').value=b.dataset.prompt;document.getElementById('novaInput').focus()});
+
+
+// Best-effort landscape orientation lock. Browsers may require fullscreen and a user gesture.
+async function requestLandscape(){
+  try{
+    if(screen.orientation && screen.orientation.lock){
+      if(!document.fullscreenElement && document.documentElement.requestFullscreen){
+        await document.documentElement.requestFullscreen().catch(()=>{});
+      }
+      await screen.orientation.lock('landscape');
+    }
+  }catch(e){ /* Unsupported or blocked: portrait notice asks the user to rotate manually. */ }
+}
+document.addEventListener('pointerdown',function firstGesture(){
+  requestLandscape();
+  document.removeEventListener('pointerdown',firstGesture);
+},{once:true});
 
 </script>
 </body></html>
